@@ -1,6 +1,3 @@
-Welcome to the lwjgl-util-lib wiki!
-This is a library to make it easier to use lwjgl.
-
 Let's start with the class that you will use the most apart from GraphicalObject, the Window class is used to create windows in a simple way, and it will be the heart of your game since it will have the base loop, the keyboard and mouse events and it is where all the objects of your game will be drawn.
 
 The window class is an abstract class, to create a window you cannot do it directly only with the main since it is not very useful so you have to start by creating a new class and extending it to Window (not from awt but from net.k3nder.gl.Window)
