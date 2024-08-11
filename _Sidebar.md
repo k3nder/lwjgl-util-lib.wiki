@@ -1,5 +1,5 @@
 - [Home](Home)
 - [Creating a window](Window-class)
 - [Rendering a object](Rendering-objects)
-- [API Reference](API-Reference)
+- [Camera](camera)
 - [FAQ](FAQ)
