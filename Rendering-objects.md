@@ -91,6 +91,17 @@ public void draw() {
 ```
 
 ### Render the object
+
+#### Creating the object instance
+We will create the Block in the overridden function createComponents since it does not use OpenGL functions in its creation.
+```java
+@Override
+public void createComponents() {
+   // creating the block in the 0, 0, 0
+   block = new Block(new Vector3f(0));
+}
+```
+
 Finally you add the block in the init so that it loads into memory and then use the render in the draw to draw the object
 
 ```java
