@@ -8,4 +8,6 @@ at [the official glfw documentation](https://www.glfw.org/docs/latest/quick.html
 
 lwjgl-util-lib does not come with lwjgl embedded so you have to add it separately, you can get the libraries and the natives [here](https://www.lwjgl.org/customize), remember that you have to use a version of 3.0.0 or higher
 
+> [!NOTE]
+> Also remember to select joml and joml-primitives
 
