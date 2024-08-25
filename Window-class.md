@@ -1,9 +1,10 @@
-Let's start with the class that you will use the most apart from GraphicalObject, the Window class is used to create windows in a simple way, and it will be the heart of your game since it will have the base loop, the keyboard and mouse events and it is where all the objects of your game will be drawn.
+Let's start with the class you are going to use the most apart from GraphicalObject, the Window class is used to create windows in a simple way, and it will be the heart of your game as it will have the base loop, the keyboard and mouse events and is where all the objects of your game will be drawn, this class is an extension of the GLFWWWindow class, added in version 4.0.0 where the GLFWWWindow utils are added, learn to use the GLFWWindow class.
 
-The window class is an abstract class, to create a window you cannot do it directly only with the main since it is not very useful so you have to start by creating a new class and extending it to Window (not from awt but from net.k3nder.gl.Window)
+The window class is an abstract class, to create a window you can't do it directly with the main as it is not very useful, so you have to start by creating a new class and extend it to Window (not from awt but from net.k3nder.gl.Window).
 
 ```java
 import net.k3nder.gl.Window;
+import org.lwjgl.glfw.GLFW;
 public class MainWindow extends Window {
    public MainWindow() {
     // width height title
@@ -15,6 +16,7 @@ public class MainWindow extends Window {
 To start the window:
 ```java
 public static void main(String[] args) {
+   GLFW.glfwInit();
    new MainWindow().init();
 }
 ```
@@ -39,6 +41,12 @@ In the window class there are callbacks for all types of user input, here is a t
 |MouseScrollCallback|window, x, y|mouse scroll|
 |MouseClickCallback|window, button, action, mods|mouse clicks|
 |CharCallback|window, char|text entries|
+|RefreshCallback|window|refresh window event|
+|CloseCallback|window|event close window|
+|FocusCallback|window, focus|
+
+> [!NOTE]
+> for simple key usage you can simply use the @KeyHandle annotation on a function.
 
 ## Examples
 
@@ -62,12 +70,9 @@ public void MousePosCallback(long id, double x, double y) {
 
 ### KeyCallback
 ```java
-@Override
-public void KeyCallback(long id, int key, int scancode, int action, int mods) {
-  if ( ( key == GLFW_KEY_ESCAPE ) && ( action == GLFW_PRESS ) ) {
-    // close window
+@KeyHandle(GLFW_KEY_ESCAPE)
+public void EscapeCallback() {
     this.close();
-  }
 }
 ```
 ### MouseScrollCallback
@@ -99,7 +104,7 @@ If you want to use custom settings for the window you can override the windowCon
 
 ```java
 @Override
-public void windowConf() {
+public void window() {
    // your window configuration
 }
 ```
@@ -123,11 +128,7 @@ In the Window class there are useful functions and variables and in this last se
 
 |Var|use|
 |---|---|
-|id|window id|
-|WIDTH|constant, window width|
-|HEIGHT|constant, window height|
-|title|window title|
-
+|native_window|is the window in the form of the GLFWWindow object|
 
 You can see the documentation for glfw [here](https://www.glfw.org/documentation.html), it is in c++ but the functions are identical
 
